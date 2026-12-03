@@ -266,7 +266,7 @@ sequenceDiagram
         API->>Cloud: Upload DataURI image
         Cloud-->>API: secure_url
     end
-    API->>DB: Hash password (bcrypt) & save User; delete OTP
+    API->>DB: Hash password (bcrypt), save User, and delete OTP
     API-->>FE: 200 OK (Account created)
 
     User->>FE: Login with email, password & role
@@ -290,7 +290,7 @@ sequenceDiagram
 
     Student->>FE: Browse / Filter jobs (/jobs or /Browse)
     Student->>API: GET /api/application/apply/:jobId (JWT Cookie)
-    API->>DB: Verify no duplicate Application; create (status: "pending")
+    API->>DB: Verify no duplicate Application and create pending record
     API->>DB: Push application._id to Job.application[]
     API-->>FE: 200 OK (Application submitted)
 
