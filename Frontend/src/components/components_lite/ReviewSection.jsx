@@ -26,7 +26,7 @@ const fadeMaskStyle = {
 const mapApiReview = (item) => ({
   id: item._id,
   name: item.user?.fullname || "Verified User",
-  subtitle: item.user?.profile?.bio || item.user?.role || "Community Member",
+  subtitle: item.user?.role || "Community Member",
   image: item.user?.profile?.profilePhoto || "",
   rating: item.rating ?? 5,
   quote: item.reviewtext,

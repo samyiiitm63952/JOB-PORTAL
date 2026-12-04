@@ -54,7 +54,7 @@ const Navbar = () => {
                         <Link to={"/admin/jobs"}><li>Jobs</li></Link></>
                             ):<>
                              <Link to={"/"}><li>Home</li></Link>
-                        <Link to={"/Browse"}><li>Browse</li></Link>
+                        <Link to={"/Community"}><li>Communities</li></Link>
                         <Link to={"/jobs"}><li>Job</li></Link></>
                         }
                        
