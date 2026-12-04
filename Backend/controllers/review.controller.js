@@ -1,4 +1,4 @@
-import Review from "../models/Review.model.js"
+import {Review} from "../models/Review.model.js"
 
 export const getReviews = async(req,res)=>{
     try{
