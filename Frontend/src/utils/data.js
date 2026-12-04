@@ -5,3 +5,4 @@ export const JOB_API_ENDPOINT = `${BACKEND_URL}/api/job`;
 export const APPLICATION_API_ENDPOINT = `${BACKEND_URL}/api/application`;
 export const COMPANY_API_ENDPOINT = `${BACKEND_URL}/api/company`;
 export const REVIEW_API_ENDPOINT = `${BACKEND_URL}/api/review`;
+export const CHAT_API_ENDPOINT = `${BACKEND_URL}/api/chat`;

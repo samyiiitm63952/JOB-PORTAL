@@ -18,6 +18,7 @@ import PostJob from './components/admincomponents/PostJob'
 import Applicants from './components/admincomponents/Applicants'
 import Review from './components/components_lite/Community'
 import Community from './components/components_lite/Community'
+import ChatBot from './components/components_lite/ChatBot'
 
 const appRoute = createBrowserRouter([
   {
@@ -129,6 +130,7 @@ function App() {
 
       <div className="relative z-10">
         <RouterProvider router={appRoute}></RouterProvider>
+        <ChatBot />
       </div>
     </div>
   )
