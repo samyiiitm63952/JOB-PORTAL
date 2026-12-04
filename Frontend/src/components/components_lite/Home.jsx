@@ -3,6 +3,7 @@ import Navbar from "./Navbar"
 import Header from './Header'
 import Categories from './Categories'
 import LatestJobs from './LatestJobs'
+import ReviewSection from './ReviewSection'
 import Footer from './Footer'
 import useGetAllJobs from '@/hooks/useGetAllJobs'
 import { useSelector } from 'react-redux'
@@ -32,6 +33,7 @@ const Home = () => {
           <Header />
           <Categories />
           <LatestJobs />
+          <ReviewSection />
         </div>
         <Footer />
       </div>

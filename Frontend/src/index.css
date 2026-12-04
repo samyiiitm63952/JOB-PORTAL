@@ -39,6 +39,39 @@
   animation: floatSlow 5s ease-in-out 1.2s infinite;
 }
 
+@keyframes marqueeUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marqueeDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-marquee-up {
+  animation: marqueeUp 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-down {
+  animation: marqueeDown 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-column:hover .animate-marquee-up,
+.marquee-column:hover .animate-marquee-down {
+  animation-play-state: paused;
+}
+
 .bg-dot-pattern {
   background-image: radial-gradient(#d1d5db 1px, transparent 1px);
   background-size: 26px 26px;

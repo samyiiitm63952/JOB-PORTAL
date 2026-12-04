@@ -16,6 +16,7 @@ import CompanySetup from './components/admincomponents/CompanySetup'
 import AdminJobs from './components/admincomponents/AdminJobs.jsx'
 import PostJob from './components/admincomponents/PostJob'
 import Applicants from './components/admincomponents/Applicants'
+import Review from './components/components_lite/Experiences'
 
 const appRoute = createBrowserRouter([
   {
@@ -43,7 +44,7 @@ const appRoute = createBrowserRouter([
     element:<Jobs/>
   },{
     path:'/Browse',
-    element:<Browse/>
+    element:<Review/>
   },{
     path:'/Profile',
     element:<Profile/>
