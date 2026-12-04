@@ -1,5 +1,5 @@
-import Review from "../models/Review.model"
-import {User} from "../models/user.model"
+import Review from "../models/Review.model.js"
+
 export const getReviews = async(req,res)=>{
     try{
         const reviews = await Review.find().populate({
@@ -8,6 +8,7 @@ export const getReviews = async(req,res)=>{
             }).sort({rating:-1});
         return res.status(200).json({
             message:"here are Latest review",
+            success:true,
             count:reviews.length,
             reviews
         });
@@ -26,7 +27,7 @@ export const postReview = async(req,res)=>{
         if(!text || !rating){
             return res.status(400).json({
                 message:"Submit Again",
-                success:"false"
+                success:false
             })
         }
         if(rating<1 || rating >5){
@@ -35,8 +36,8 @@ export const postReview = async(req,res)=>{
                 success:false
             })
         }
-        const review = Review.create({
-            reviewtext,
+        const review = await Review.create({
+            reviewtext: text,
             rating,
             user:req.id
         })

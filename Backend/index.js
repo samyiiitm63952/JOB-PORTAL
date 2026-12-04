@@ -8,6 +8,7 @@ import authRoute from "./routes/auth.routes.js";
 import CompanyRoute from "./routes/company.route.js"
 import jobRoute from "./routes/job.route.js"
 import ApplicationRouter from "./routes/application.route.js"
+import ReviewRouter from "./routes/Reviews.route.js"
 
 
 dotenv.config({})
@@ -37,6 +38,7 @@ app.use("/api/users", authRoute);
 app.use("/api/company", CompanyRoute);
 app.use("/api/job", jobRoute);
 app.use("/api/application", ApplicationRouter);
+app.use("/api/review",ReviewRouter);
 
 app.listen(PORT, () => {
     connectDB();
