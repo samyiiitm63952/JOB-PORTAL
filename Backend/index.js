@@ -10,6 +10,8 @@ import jobRoute from "./routes/job.route.js"
 import ApplicationRouter from "./routes/application.route.js"
 import ReviewRouter from "./routes/Reviews.route.js"
 import chatRoute from "./routes/chat.route.js";
+import CommunityRouter from "./routes/Community.route.js"
+
 
 dotenv.config({})
 const app = express();
@@ -40,7 +42,7 @@ app.use("/api/job", jobRoute);
 app.use("/api/application", ApplicationRouter);
 app.use("/api/review",ReviewRouter);
 app.use("/api/chat", chatRoute);
-
+app.use("/api/community",CommunityRouter);
   
 
 

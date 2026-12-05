@@ -1,13 +1,166 @@
-import React from 'react'
-import Navbar from './Navbar'
+import React from "react";
+import { Briefcase, PenSquare } from "lucide-react";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import CommunityPosts from "./CommunityPosts";
+import { Button } from "../ui/button";
+import { useState,useEffect } from "react";
+import axios from "axios";
+import { COMMUNITY_API_ENDPOINT } from "@/utils/data";
 
-const Community= () => {
-  return (
-    <div>
-        <Navbar/>
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../ui/dialog";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+
+const Community = () => {
+  const [posts,setPosts] = useState([]);
+  const fetchPosts= async()=>{
+    const res = await axios.get(`${COMMUNITY_API_ENDPOINT}/getAllposts`);
+    if(res.data?.success){
+      setPosts(res.data.allposts||[]);
+    }
+  }
+   useEffect(() => {
+      fetchPosts();
+      return () => {
         
-    </div>
-  )
-}
+      };
+    }, []);
+  return (
+    <div className="min-h-screen relative overflow-x-hidden bg-slate-50/40 bg-dot-pattern flex flex-col">
+      <div className="pointer-events-none absolute -top-20 -left-24 h-96 w-96 rounded-full bg-[#6B3AC2]/15 blur-3xl" />
+      <div className="pointer-events-none absolute top-44 -right-24 h-96 w-96 rounded-full bg-[#FA4F09]/10 blur-3xl" />
 
-export default Community
+      <div className="relative z-10 flex-1">
+        <Navbar />
+
+        <main className="max-w-5xl mx-auto px-4 md:px-8 my-10 space-y-8">
+          {/* Header Banner */}
+          <section className="bg-white/95 rounded-3xl border border-gray-200 p-6 md:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-[#6B3AC2]">
+                <Briefcase className="w-3.5 h-3.5" />
+                Candidate Community
+              </span>
+              <h1 className="text-2xl md:text-4xl font-bold text-gray-900">
+                Share Your{" "}
+                <span className="text-[#6B3AC2]">Interview</span> &{" "}
+                <span className="text-[#FA4F09]">Placement Experiences</span>
+              </h1>
+              <p className="text-sm md:text-base text-gray-600">
+                Read real OA rounds, interview journeys, and hiring experiences
+                shared by students and professionals.
+              </p>
+            </div>
+
+            {/* Create Experience Dialog */}
+            <Dialog>
+              <DialogTrigger
+                render={
+                  <Button
+                    type="button"
+                    className="rounded-xl bg-[#6B3AC2] hover:bg-[#5a2fa8] text-white px-5 py-3 h-auto font-semibold shrink-0 cursor-pointer"
+                  >
+                    <PenSquare className="w-4 h-4 mr-2" />
+                    Share Experience
+                  </Button>
+                }
+              />
+
+              <DialogContent className="bg-white text-gray-900 border border-gray-200 rounded-2xl sm:max-w-[520px]">
+                <DialogHeader>
+                  <DialogTitle className="text-xl font-bold text-gray-900">
+                    Share Your Experience
+                  </DialogTitle>
+                </DialogHeader>
+
+                <form className="space-y-4 mt-2">
+                  <div>
+                    <Label
+                      htmlFor="post-title"
+                      className="text-sm font-medium text-gray-700"
+                    >
+                      Title
+                    </Label>
+                    <Input
+                      id="post-title"
+                      name="title"
+                      placeholder="e.g. Visa SWE Intern OA & Interview Experience"
+                      className="mt-1 rounded-xl"
+                    />
+                  </div>
+
+                  <div>
+                    <Label
+                      htmlFor="post-tags"
+                      className="text-sm font-medium text-gray-700"
+                    >
+                      Tags (comma separated)
+                    </Label>
+                    <Input
+                      id="post-tags"
+                      name="tags"
+                      placeholder="e.g. DSA, MERN, Visa, Backend"
+                      className="mt-1 rounded-xl"
+                    />
+                  </div>
+
+                  <div>
+                    <Label
+                      htmlFor="post-content"
+                      className="text-sm font-medium text-gray-700"
+                    >
+                      Experience Details
+                    </Label>
+                    <textarea
+                      id="post-content"
+                      name="content"
+                      rows={5}
+                      placeholder="Write about your rounds, questions asked, and preparation..."
+                      className="mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#6B3AC2]"
+                    />
+                  </div>
+
+                  <DialogFooter>
+                    <DialogClose
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="rounded-xl cursor-pointer"
+                        >
+                          Cancel
+                        </Button>
+                      }
+                    />
+                    <Button
+                      type="submit"
+                      className="rounded-xl bg-[#6B3AC2] hover:bg-[#5a2fa8] text-white cursor-pointer"
+                    >
+                      Publish Experience
+                    </Button>
+                  </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </section>
+
+          {/* Community Posts Feed UI */}
+          <CommunityPosts posts = {posts} />
+        </main>
+      </div>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Community;
