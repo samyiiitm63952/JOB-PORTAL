@@ -19,9 +19,18 @@ import {
 } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { useSelector } from "react-redux";
 
 const Community = () => {
   const [posts,setPosts] = useState([]);
+  const user = useSelector((store)=>store.auth);
+  const [input, setInput] = useState({
+    title:"",
+    tags:"",
+    content:""
+  });
+  const [loading, setLoading] = useState();
+  const [open, setOpen] = useState(false);
   const fetchPosts= async()=>{
     const res = await axios.get(`${COMMUNITY_API_ENDPOINT}/getAllposts`);
     if(res.data?.success){
@@ -51,7 +60,7 @@ const Community = () => {
                 Candidate Community
               </span>
               <h1 className="text-2xl md:text-4xl font-bold text-gray-900">
-                Share Your{" "}
+                Share <span className="text-[#702246]">Tips</span> {" "}
                 <span className="text-[#6B3AC2]">Interview</span> &{" "}
                 <span className="text-[#FA4F09]">Placement Experiences</span>
               </h1>
@@ -62,7 +71,7 @@ const Community = () => {
             </div>
 
             {/* Create Experience Dialog */}
-            <Dialog>
+            <Dialog open={open} onOpenChange={setOpen} >
               <DialogTrigger
                 render={
                   <Button
@@ -70,7 +79,7 @@ const Community = () => {
                     className="rounded-xl bg-[#6B3AC2] hover:bg-[#5a2fa8] text-white px-5 py-3 h-auto font-semibold shrink-0 cursor-pointer"
                   >
                     <PenSquare className="w-4 h-4 mr-2" />
-                    Share Experience
+                    Post Now
                   </Button>
                 }
               />
@@ -141,7 +150,8 @@ const Community = () => {
                         </Button>
                       }
                     />
-                    <Button
+                    <Button 
+                      
                       type="submit"
                       className="rounded-xl bg-[#6B3AC2] hover:bg-[#5a2fa8] text-white cursor-pointer"
                     >
