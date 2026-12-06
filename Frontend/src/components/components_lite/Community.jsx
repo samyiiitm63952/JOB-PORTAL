@@ -73,10 +73,22 @@ const Community = () => {
     try {
       const res = await axios.put(`${COMMUNITY_API_ENDPOINT}/togglelike/${postId}`, {}, { withCredentials: true });
       if (res.data?.success) {
-        setPosts(post.id === postId ? { ...post, likedby: res.data.likedby } : post)
+
       }
     } catch (e) {
       toast.error(e.response?.data?.message || "Something went Wrong");
+    }
+  }
+  const handleDelete = async (postId) => {
+    try {
+      const res = await axios.delete(`${COMMUNITY_API_ENDPOINT}/deletepost/${postId}`, {}, { withCredentials: true });
+      if (res.data?.success) {
+        toast.success("Post Deleted Successfully");
+        setPosts((prev) => prev.filter((p) => p.id !== postId));
+      }
+    }
+    catch (e) {
+      toast.error(e.response?.data?.message || "Something went wrong");
     }
   }
   const submitHandler = async (e) => {
@@ -227,7 +239,7 @@ const Community = () => {
           </section>
 
           {/* Community Posts Feed UI */}
-          <CommunityPosts posts={posts} />
+          <CommunityPosts posts={posts} currentUserId={user?.id} onToggleLike={handleTogglelike} onDelete={handleDelete} />
         </main>
       </div>
 

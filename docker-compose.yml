@@ -1,0 +1,47 @@
+services:
+  backend:
+    build: ./Backend
+    container_name: backend-api
+    ports:
+      - "5011:5011"
+    env_file:
+      - ./Backend/.env
+    environment:
+      PORT: 5011
+      MONGODB_URI: mongodb://mongo-db:27017/jobportal
+    volumes:
+      - ./Backend:/app
+      - /app/node_modules
+    depends_on:
+      - mongo-db
+    networks:
+      - mern-job
+  frontend:
+    build: ./Frontend
+    container_name: frontend-app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./Frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - mern-job
+  mongo-db:
+    image: mongo:7
+    container_name: mongo-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - mern-job
+
+
+volumes:
+  mongo-data:
+
+networks:
+  mern-job:
+    driver: bridge
