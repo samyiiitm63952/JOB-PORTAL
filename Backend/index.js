@@ -12,7 +12,7 @@ import ReviewRouter from "./routes/Reviews.route.js"
 import chatRoute from "./routes/chat.route.js";
 import CommunityRouter from "./routes/Community.route.js"
 import helmet from "helmet"
-
+import {errorHandler,notFoundHandler} from "./middleware/errorHandler.js"
 
 dotenv.config({})
 const app = express();
@@ -51,7 +51,8 @@ app.use("/api/review",ReviewRouter);
 app.use("/api/chat", chatRoute);
 app.use("/api/community",CommunityRouter);
 
-
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 app.listen(PORT, () => {
     connectDB();
