@@ -1,9 +1,9 @@
-import { GoogleGenAI } from "@google/genai";
+import { generateText } from "../utils/gemini.js"
 import { Job } from "../models/job.model.js";
 
 export const chatWithBot = async (req, res) => {
   try {
-    const { message } = req.body;
+    const { message } = req.body || {};
     if (!message?.trim()) {
       return res.status(400).json({ success: false, message: "Message is required" });
     }
@@ -16,24 +16,19 @@ export const chatWithBot = async (req, res) => {
       .limit(30)
       .lean();
 
-    // 2. Gemini client initialize karein
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-    // 3. System prompt + user message bhejein
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
+    const reply = await generateText({
       contents: message.trim(),
-      config: {
-        systemInstruction: `You are the Job Portal AI assistant. Answer concisely and only recommend jobs from this live database list: ${JSON.stringify(jobs)}`,
-      },
-    });
+      systemInstruction: `You are the Job Portal AI assistant. Answer concisely and only recommend jobs from this live database list: ${JSON.stringify(jobs)}`,
+    })
+    return res.status(200).json({ success: true, reply });
 
-    return res.status(200).json({
-      success: true,
-      reply: response.text,
-    });
   } catch (error) {
     console.error(error);
-    return res.status(500).json({ success: false, message: "Chatbot error" });
+    if (error?.status === 429) {
+      return res.status(429).json({
+        success: false,
+        message: "AI rate limit reached. Please wait a moment and try again.",
+      });
+    }
   }
 };
