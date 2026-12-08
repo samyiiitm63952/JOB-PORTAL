@@ -4,6 +4,7 @@ import { Bot, Loader2, MessageCircle, Send, X } from "lucide-react";
 import { CHAT_API_ENDPOINT } from "@/utils/data";
 
 const ChatBot = () => {
+  
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
