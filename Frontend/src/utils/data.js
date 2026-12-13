@@ -7,3 +7,4 @@ export const COMPANY_API_ENDPOINT = `${BACKEND_URL}/api/company`;
 export const REVIEW_API_ENDPOINT = `${BACKEND_URL}/api/review`;
 export const CHAT_API_ENDPOINT = `${BACKEND_URL}/api/chat`;
 export const COMMUNITY_API_ENDPOINT = `${BACKEND_URL}/api/community`;
+export const RESUME_API_ENDPOINT = `${BACKEND_URL}/api/resume`

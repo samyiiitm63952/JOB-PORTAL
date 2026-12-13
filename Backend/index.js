@@ -13,6 +13,8 @@ import chatRoute from "./routes/chat.route.js";
 import CommunityRouter from "./routes/Community.route.js"
 import helmet from "helmet"
 import {errorHandler,notFoundHandler} from "./middleware/errorHandler.js"
+import Resume_router from "./routes/ai.routes.js";
+
 
 dotenv.config({})
 const app = express();
@@ -50,6 +52,7 @@ app.use("/api/application", ApplicationRouter);
 app.use("/api/review",ReviewRouter);
 app.use("/api/chat", chatRoute);
 app.use("/api/community",CommunityRouter);
+app.use("/api/resume",Resume_router);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -4,7 +4,7 @@ import { Label } from '../ui/label'
 import { Button } from '../ui/button'
 import { useDispatch, useSelector } from 'react-redux'
 import axios from 'axios'
-import { USER_API_ENDPOINT } from '@/utils/data'
+import { RESUME_API_ENDPOINT, USER_API_ENDPOINT } from '@/utils/data'
 import { toast } from 'sonner'
 import { setUser } from '@/redux/authSlice'
 import { Loader2 } from 'lucide-react'
@@ -13,6 +13,7 @@ import { Loader2 } from 'lucide-react'
 const EditProfileModal = ({ open, setOpen }) => {
     const dispatch = useDispatch();
     const [loading,setLoading] = useState(false);
+    const [aiLoading,setAiLoading] = useState(false);
     const {user}= useSelector((store)=>store.auth);
     const [input,setInput] = useState({
         name:user?.fullname || "",
@@ -62,6 +63,31 @@ const EditProfileModal = ({ open, setOpen }) => {
         const file = e.target.files[0];
         setInput({...input,file})
     }
+    const handleParseResume = async()=>{
+        try{
+            if (!(input.file instanceof File)) {
+                toast.error("Please select a PDF resume first");
+                return;
+            }
+            const formData = new FormData();
+            formData.append("file",input.file);
+            setAiLoading(true);
+            const res = await axios.post(`${RESUME_API_ENDPOINT}/parse-resume`,formData,{headers:{"Content-Type":"multipart/form-data"},withCredentials:true});
+            if(res.data?.success){
+                setInput((prev)=>({
+                    ...prev,
+                    bio:res.data.bio || prev.bio ,
+                    skills: Array.isArray(res.data.skills) ? res.data.skills.join(", ") : prev.skills
+                }))
+                toast.success("Bio & skills auto-filled from resume!");
+            }
+        }catch(err){
+            console.error(err);
+            toast.error(err?.response?.data?.message || "Failed to parse resume");
+        }finally{
+            setAiLoading(false)
+        }
+    }
     return (
         <div>
             <Dialog open={open} onOpenChange={setOpen}>
@@ -103,6 +129,14 @@ const EditProfileModal = ({ open, setOpen }) => {
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="file" className={"text-right"}>Resume</Label>
                                 <input onChange={filechangehandler} type="file" id='file' name='file' accept='application/pdf' className='col-span-3 border border-gray-300 rounded-md p-2' />
+                                <button
+                                    type="button"
+                                    onClick={handleParseResume}
+                                    disabled={aiLoading || !(input.file instanceof File)}
+                                    className="col-start-2 col-span-3 rounded-md bg-purple-600 hover:bg-purple-700 text-white py-2 px-3 text-sm font-medium disabled:opacity-50 cursor-pointer transition"
+                                >
+                                    {aiLoading ? "Parsing Resume..." : "Auto-Fill Bio & Skills (AI)"}
+                                </button>
                             </div>
                         </div>
                         <DialogFooter>
