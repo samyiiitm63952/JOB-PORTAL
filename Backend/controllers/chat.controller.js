@@ -85,6 +85,12 @@ export const chatWithBot = async (req, res) => {
         message: "AI rate limit reached. Please wait a moment and try again.",
       });
     }
+    if(error?.status === 503){
+      return res.status(503).json({
+        success:false,
+        message:"Ai is temporarily busy Please try again in a few seconds"
+      })
+    }
         return res.status(500).json({
       success: false,
       message: "Chatbot error",

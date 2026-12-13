@@ -22,6 +22,18 @@ const getGeminiClient = () => {
   return aiInstance;
 };
 
+const withRetry = async (fn, retries = 2, delayMs = 1000) => {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (error) {
+      const shouldRetry = error?.status === 503 && attempt < retries;
+      if (!shouldRetry) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+};
+
 export const generateText = async ({
   contents,
   systemInstruction,
@@ -29,13 +41,16 @@ export const generateText = async ({
 }) => {
   const ai = getGeminiClient();
 
-  const response = await ai.models.generateContent({
-    model,
-    contents,
-    config: {
-      systemInstruction,
-    },
-  });
+  
+  const response = await withRetry(() =>
+    ai.models.generateContent({
+      model,
+      contents,
+      config: {
+        systemInstruction,
+      },
+    })
+  );
 
   return response.text;
 };
@@ -47,16 +62,24 @@ export const generateStructuredJSON = async ({
   model = DEFAULT_MODEL,
 }) => {
   const ai = getGeminiClient();
+ 
 
-  const response = await ai.models.generateContent({
-    model,
-    contents,
-    config: {
-      systemInstruction,
-      responseMimeType: "application/json",
-      responseSchema: schema,
-    },
-  });
+ 
+  const response = await withRetry(() =>
+    ai.models.generateContent({
+      model,
+      contents,
+      config: {
+        systemInstruction,
+        responseMimeType: "application/json",
+        responseSchema: schema,
+      },
+    })
+  );
+
+  if (!response.text) {
+    throw new Error("Empty response from AI");
+  }
 
   return JSON.parse(response.text);
 };
