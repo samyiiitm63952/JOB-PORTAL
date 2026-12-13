@@ -1,12 +1,13 @@
 # Project TODO & Resume Benchmarks
 
 ## 1. Quick Cleanup & Deploy Checklist
-- [x] Run `cd Backend` -> `npm install` -> `npm test` (5/5 tests pass in `tests/errorHandler.test.js` & `tests/chat.test.js`)
+- [x] Run `cd Backend` -> `npm install` -> `npm test` (6/6 tests pass in `tests/errorHandler.test.js`, `tests/chat.test.js`, and `tests/ai.test.js`)
 - [ ] Set `FRONTEND_URL` & `GEMINI_API_KEY` in Kubernetes Backend env before redeploy (strict CORS in `Backend/index.js`)
 - [ ] Rebuild Docker images, redeploy on Kubernetes, and smoke-test Demo Login + ChatBot live
 - [ ] Move `<ChatBot />` inside `<RouterProvider>` layout in `Frontend/src/App.jsx` (SPA navigation instead of reload)
 - [ ] Split routes with `React.lazy` + `Suspense` in `Frontend/src/App.jsx`
-- [ ] *(Optional high-ROI)* Add Phase 2 AI Resume PDF Parser (`ai_implement.md`)
+- [x] Build Phase 2A AI Resume PDF Parser for `EditProfileModal.jsx` (`POST /api/resume/parse-resume`) — pending `Frontend` `npm install && npm run build` & live browser test
+- [ ] Add AI Resume PDF Parser auto-fill to `Frontend/src/components/authentication/Register.jsx` (public rate-limited endpoint `/api/resume/parse-public` extracting `fullname`, `email`, `phoneNumber`, `bio`, `skills` + save `bio`/`skills` in `Backend/controllers/auth.controller.js`)
 
 ---
 
