@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Badge } from "../ui/badge";
 import { Input } from "../ui/input";
 
-const CommunityPosts = ({ posts = [] }) => {
+const CommunityPosts = ({ posts = [], currentUserId, onToggleLike, onDelete }) => {
   return (
     <div className="space-y-6">
       {/* Search & Sort Bar */}
@@ -117,19 +117,23 @@ const CommunityPosts = ({ posts = [] }) => {
                 <div className="mt-5 pt-3.5 border-t border-gray-100 flex items-center justify-between">
                   <button
                     type="button"
+                    onClick={() => onToggleLike?.(post._id)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-purple-100 hover:text-[#6B3AC2] transition-colors cursor-pointer"
                   >
                     <ThumbsUp className="w-3.5 h-3.5" />
                     Helpful ({post.likedby?.length || 0})
                   </button>
 
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-red-500 hover:text-red-700 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    Delete
-                  </button>
+                  {currentUserId && currentUserId === post.author?._id && (
+                    <button
+                      type="button"
+                      onClick={() => onDelete?.(post._id)}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-red-500 hover:text-red-700 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Delete
+                    </button>
+                  )}
                 </div>
               </article>
             );

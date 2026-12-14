@@ -81,10 +81,10 @@ const Community = () => {
   }
   const handleDelete = async (postId) => {
     try {
-      const res = await axios.delete(`${COMMUNITY_API_ENDPOINT}/deletepost/${postId}`, {}, { withCredentials: true });
+      const res = await axios.delete(`${COMMUNITY_API_ENDPOINT}/deletepost/${postId}`, { withCredentials: true });
       if (res.data?.success) {
         toast.success("Post Deleted Successfully");
-        setPosts((prev) => prev.filter((p) => p.id !== postId));
+        setPosts((prev) => prev.filter((p) => p._id !== postId));
       }
     }
     catch (e) {
@@ -239,7 +239,7 @@ const Community = () => {
           </section>
 
           {/* Community Posts Feed UI */}
-          <CommunityPosts posts={posts} currentUserId={user?.id} onToggleLike={handleTogglelike} onDelete={handleDelete} />
+          <CommunityPosts posts={posts} currentUserId={user?._id} onToggleLike={handleTogglelike} onDelete={handleDelete} />
         </main>
       </div>
 
