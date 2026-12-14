@@ -20,11 +20,7 @@ const transporter = nodemailer.createTransport({
 
 export const sendOtpEmail = async (toEmail, otp) => {
     try {
-        const mailOptions = {
-            from: `"Job Portal" <${process.env.EMAIL_USER}>`,
-            to: toEmail,
-            subject: 'Email Verification OTP - Job Portal',
-            html: `
+        const htmlContent = `
                 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 520px; margin: 0 auto; padding: 25px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff; color: #1e293b;">
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h1 style="color: #6A38C2; margin: 0; font-size: 26px;">Job Portal</h1>
@@ -54,7 +50,42 @@ export const sendOtpEmail = async (toEmail, otp) => {
                         If you didn't attempt to sign up for Job Portal, please disregard this email.
                     </p>
                 </div>
-            `
+            `;
+
+        if (process.env.BREVO_EMAIL_OTP) {
+            const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+                method: "POST",
+                headers: {
+                    "accept": "application/json",
+                    "api-key": process.env.BREVO_EMAIL_OTP,
+                    "content-type": "application/json",
+                },
+                body: JSON.stringify({
+                    sender: {
+                        name: "Job Portal",
+                        email: process.env.EMAIL_USER,
+                    },
+                    to: [{ email: toEmail }],
+                    subject: "Email Verification OTP - Job Portal",
+                    htmlContent,
+                }),
+                signal: AbortSignal.timeout(10000),
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(`Brevo API error (${response.status}): ${JSON.stringify(data)}`);
+            }
+
+            console.log("OTP email sent via Brevo:", data.messageId);
+            return { success: true, messageId: data.messageId };
+        }
+
+        const mailOptions = {
+            from: `"Job Portal" <${process.env.EMAIL_USER}>`,
+            to: toEmail,
+            subject: 'Email Verification OTP - Job Portal',
+            html: htmlContent,
         };
 
         const info = await transporter.sendMail(mailOptions);
