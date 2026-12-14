@@ -37,4 +37,4 @@ spec:
     - protocol: TCP
       port: 5011    # Service ka port (jis par dusre pods request bhejenge)
       targetPort: 5011  # MongoDB container ka port
-  type: LoadBalancer 
+  type: ClusterIP 

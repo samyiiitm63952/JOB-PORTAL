@@ -1,0 +1,39 @@
+# ---------------- DEPLOYMENT ----------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portal-frontend
+  template:
+    metadata:
+      labels:
+        app: portal-frontend
+    spec:
+      containers:
+        - name: portal-frontend
+          image: samy4iiitm/deploy-portal:f02
+          ports:
+            - containerPort: 5173
+          env:
+            - name: VITE_BACKEND_URL
+              value: ""
+          
+---
+
+# ---------------- SERVICE ----------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-frontend
+spec:
+  selector:
+    app: portal-frontend   # Yeh Deployment ke template labels se match karna chahiye
+  ports:
+    - protocol: TCP
+      port: 5173    # Service ka port (jis par dusre pods request bhejenge)
+      targetPort: 5173  # MongoDB container ka port
+  type: ClusterIP 
