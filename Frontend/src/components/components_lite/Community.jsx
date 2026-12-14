@@ -69,11 +69,14 @@ const Community = () => {
     if (!user) {
       toast.info("Please Login First");
       navigate("/login");
+      return;
     }
     try {
       const res = await axios.put(`${COMMUNITY_API_ENDPOINT}/togglelike/${postId}`, {}, { withCredentials: true });
       if (res.data?.success) {
-
+        setPosts((prev) =>
+          prev.map((p) => (p._id === postId ? { ...p, likedby: res.data.likedby } : p))
+        );
       }
     } catch (e) {
       toast.error(e.response?.data?.message || "Something went Wrong");
