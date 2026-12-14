@@ -1,0 +1,40 @@
+# ---------------- DEPLOYMENT ----------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portal-backend
+  template:
+    metadata:
+      labels:
+        app: portal-backend
+    spec:
+      containers:
+        - name: portal-backend
+          image: samy4iiitm/deploy-portal:b01
+          ports:
+            - containerPort: 5011
+          envFrom: 
+            - configMapRef:
+                name: backend-config
+            - secretRef:
+                name: backend-secret
+---
+
+# ---------------- SERVICE ----------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-backend
+spec:
+  selector:
+    app: portal-backend   # Yeh Deployment ke template labels se match karna chahiye
+  ports:
+    - protocol: TCP
+      port: 5011    # Service ka port (jis par dusre pods request bhejenge)
+      targetPort: 5011  # MongoDB container ka port
+  type: LoadBalancer 
